@@ -83,6 +83,11 @@ const footerColumns = [
 ];
 
 const URLS = [];
+const IMAGES = new Map(); // page URL -> pictures on it, for the image sitemap
+const MEDIA = JSON.parse(fs.readFileSync('src/data/media.json', 'utf8'));
+// A page's lastmod only moves when its content does.
+const LASTMOD_FILE = 'src/data/lastmod.json';
+const lastmod = fs.existsSync(LASTMOD_FILE) ? JSON.parse(fs.readFileSync(LASTMOD_FILE, 'utf8')) : {};
 
 function page({ url, pageTitle, description, body, scripts = [], crumbs = [], section, app, wide = false, noindex = false }) {
   const canonical = SITE + url;
@@ -90,7 +95,9 @@ function page({ url, pageTitle, description, body, scripts = [], crumbs = [], se
   if (crumbs.length) {
     schema.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
   }
-  if (app) schema.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: app, url: canonical, applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+  const own = `og/${url.replace(/\//g, '')}.jpg`;
+  const social = SITE + (url !== '/' && fs.existsSync(`src/static/${own}`) ? `/${own}` : '/og.png');
+  if (app) schema.push({ image: social,  '@context': 'https://schema.org', '@type': 'WebApplication', name: app, url: canonical, applicationCategory: 'GameApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
   if (url === '/') schema.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: SITE + '/' });
   const trail = crumbs.length
     ? `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${u}">${esc(n)}</a></li>`)).join('')}</ol></nav>`
@@ -102,13 +109,15 @@ function page({ url, pageTitle, description, body, scripts = [], crumbs = [], se
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title(pageTitle))}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">\n<meta name="robots" content="max-image-preview:large">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(NAME)}">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${social}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#155e63">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -132,7 +141,12 @@ ${scripts.map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
 </html>
 `;
   write(url === '/404.html' ? '404.html' : path.join(url.slice(1), 'index.html'), html);
-  if (!noindex) URLS.push(url);
+  if (!noindex) {
+    URLS.push(url);
+    IMAGES.set(url, [...body.matchAll(/<img src="(\/img\/(?!thumb\/)[^"]+)"/g)].map((m) => m[1]));
+    const sum = hash(body);
+    if (lastmod[url]?.[0] !== sum) lastmod[url] = [sum, today];
+  }
 }
 
 const paragraphs = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
@@ -223,6 +237,28 @@ function solitaireGame(g) {
 ${noscript}`;
 }
 
+const LAYOUT_ALT = {
+  klondike: 'stock and waste at the top left, four foundations at the top right and seven tableau columns with the last card face up',
+  spider: 'the stock at the top left, eight places for finished runs and ten tableau columns with the last card face up',
+  freecell: 'four free cells and four foundations across the top and eight tableau columns with every card face up',
+  eightoff: 'four foundations, eight free cells with four of them filled and eight tableau columns of six cards',
+  seahaven: 'four cells with two of them filled, four foundations and ten tableau columns of five cards',
+  yukon: 'four foundations across the top and seven tableau columns with face-down cards under five face-up cards',
+  scorpion: 'a three-card stock, four foundations and seven columns of seven cards, some face down',
+  forty: 'the stock and waste, eight foundations and ten columns of four face-up cards',
+  golf: 'seven columns of five face-up cards with the stock and waste pile below them',
+  tripeaks: 'three overlapping peaks of cards with a face-up bottom row of ten, and the stock and waste below',
+  pyramid: 'a seven-row pyramid of face-up cards with the stock, waste and removed pairs below',
+};
+LAYOUT_ALT.klondike3 = LAYOUT_ALT.klondike;
+LAYOUT_ALT.spider1 = LAYOUT_ALT.spider2 = LAYOUT_ALT.spider4 = LAYOUT_ALT.spider;
+LAYOUT_ALT.bakers = LAYOUT_ALT.freecell;
+LAYOUT_ALT.russian = LAYOUT_ALT.alaska = LAYOUT_ALT.yukon;
+function layoutFigure(g) {
+  const size = MEDIA.layouts[g.id];
+  return `<figure class="shot"><img src="/img/${g.slug}-layout.webp" width="${size.w}" height="${size.h}" loading="lazy" decoding="async" alt="${esc(`${g.name} layout: ${LAYOUT_ALT[g.id]}`)}"><figcaption>The opening layout of ${esc(g.name)}, deal 1. <a href="/${g.slug}/?game=1">Play this deal</a>.</figcaption></figure>`;
+}
+
 for (const g of SOLITAIRE) {
   page({
     url: `/${g.slug}/`,
@@ -236,7 +272,7 @@ for (const g of SOLITAIRE) {
 <p class="lede">${esc(g.intro)}</p>
 ${solitaireGame(g)}
 <div class="prose">
-<h2>How to play ${esc(g.name)}</h2>${paragraphs(g.how)}
+<h2>How to play ${esc(g.name)}</h2>${layoutFigure(g)}${paragraphs(g.how)}
 <h2>Tips</h2><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
 ${faqBlock(g.faq)}
 </div>
@@ -296,6 +332,10 @@ for (const t of THEMES) {
   print.wordsearch.push({ file: `${t.slug}.pdf`, title: t.name, large: !!t.large, puzzles });
 }
 
+// Page 1 of a PDF as a picture (drawn by tools/previews.py), linking to the PDF.
+const sheetPreview = (name, pdf, alt, caption) => `<figure class="preview"><a href="/pdf/${pdf}" download><img src="/img/${name}-printable.webp" width="850" height="1100" loading="lazy" decoding="async" alt="${esc(alt)}"></a><figcaption>${caption}</figcaption></figure>`;
+const thumb = (name) => `<img class="thumb" src="/img/thumb/${name}.webp" width="54" height="70" loading="lazy" decoding="async" alt="">`;
+
 const groupNames = { holiday: 'Holidays', season: 'Seasons', grade: 'By grade', audience: 'For adults, seniors and kids', topic: 'Topics' };
 
 for (const t of THEMES) {
@@ -317,6 +357,7 @@ for (const t of THEMES) {
 ${searchGame({ title: t.name, words: t.words, count: t.count, size: t.size, level: t.level }, `<a class="btn" href="${pdf}" download>Download PDF</a>`)}
 <div class="prose">
 <h2>Printable PDF with answers</h2>
+${sheetPreview(t.slug, `${t.slug}.pdf`, `${t.name} printable: page 1 of the PDF with a ${t.size} by ${t.size} letter grid and ${t.count} words to find`, `Page 1 of the ${esc(t.name)} PDF.`)}
 <p>The PDF has three different puzzles and an answer key on US Letter paper. Print prints the puzzle on your screen instead.</p>
 <div class="downloads"><a class="btn btn-primary" href="${pdf}" download>Download ${esc(t.name)} PDF</a></div>
 <h2>About this puzzle</h2><p>${esc(t.about)}</p>
@@ -380,7 +421,7 @@ ${noscript}
 
 {
   const P = PAGES.PRINTABLE_WS;
-  const rows = (list) => `<ul class="rows">${list.map((t) => `<li><span class="what"><a href="/${t.slug}/">${esc(t.name)}</a><span>${esc(t.intro)}</span></span><a class="btn" href="/pdf/${t.slug}.pdf" download>PDF</a><a class="btn" href="/${t.slug}/">Play online</a></li>`).join('')}</ul>`;
+  const rows = (list) => `<ul class="rows">${list.map((t) => `<li>${thumb(t.slug)}<span class="what"><a href="/${t.slug}/">${esc(t.name)}</a><span>${esc(t.intro)}</span></span><a class="btn" href="/pdf/${t.slug}.pdf" download>PDF</a><a class="btn" href="/${t.slug}/">Play online</a></li>`).join('')}</ul>`;
   page({
     url: '/printable-word-search/',
     pageTitle: P.title,
@@ -442,7 +483,7 @@ for (const level of ['easy', 'medium', 'hard', 'expert']) {
 addSheet('sudoku-for-kids-4x4.pdf', 'Sudoku for kids, 4 x 4', 4, 'easy', 4, 3);
 addSheet('sudoku-for-kids-6x6.pdf', 'Sudoku for kids, 6 x 6', 6, 'easy', 4, 3);
 
-const sheetRows = (filter) => `<ul class="rows">${sudokuSheets.filter(filter).map((s) => `<li><span class="what"><b>${esc(s.label)}</b><span>${s.puzzles.length} puzzles with answers</span></span><a class="btn" href="/pdf/${s.file}" download>Download PDF</a></li>`).join('')}</ul>`;
+const sheetRows = (filter) => `<ul class="rows">${sudokuSheets.filter(filter).map((s) => `<li>${thumb(s.file.replace('.pdf', ''))}<span class="what"><b>${esc(s.label)}</b><span>${s.puzzles.length} puzzles with answers</span></span><a class="btn" href="/pdf/${s.file}" download>Download PDF</a></li>`).join('')}</ul>`;
 
 for (const key of ['sudoku', 'easy', 'hard']) {
   const P = PAGES.SUDOKU[key];
@@ -543,6 +584,7 @@ ${heroArt()}</div></section>
 <div class="band"><div class="wrap">
 <h2>Word search</h2>
 <p>Play on screen or print with an answer key. <a href="/word-search/">Play a word search now</a> or <a href="/word-search-maker/">make your own</a>.</p>
+<ul class="previews">${['large-print-word-search', 'word-search-for-seniors', 'word-search-for-adults', 'word-search-for-kids'].map((s) => `<li><a href="/${s}/"><img src="/img/thumb/${s}.webp" width="170" height="220" loading="lazy" decoding="async" alt="${esc(themeBySlug[s].name)}, printable page"><span>${esc(themeBySlug[s].short)}</span></a></li>`).join('')}</ul>
 ${chips(popular.map((s) => themeBySlug[s]))}
 <p><a href="/printable-word-search/">See all ${THEMES.length} printable word searches</a></p>
 </div></div>
@@ -577,7 +619,8 @@ page({
   body: '<div class="prose notfound"><h1>That page is not in the deck</h1><p>The address may have changed. Try one of these instead.</p><p><a href="/solitaire/">Solitaire</a>, <a href="/word-search/">word search</a>, <a href="/sudoku/">sudoku</a> or the <a href="/">home page</a>.</p></div>',
 });
 
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${URLS.sort().map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${URLS.sort().map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod[u][1]}</lastmod>${IMAGES.get(u).map((src) => `<image:image><image:loc>${SITE}${src}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(URLS.map((u) => [u, lastmod[u]])), null, 1) + '\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 fs.mkdirSync('build', { recursive: true });

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && python3 tools/pdfs.py",
+    "build": "node build.mjs && python3 tools/pdfs.py && python3 tools/previews.py",
     "test": "node tests/rules.test.mjs && node tests/wordsearch.test.mjs && node tests/sudoku.test.mjs && node tests/themes.test.mjs"
   },
   "devDependencies": {
