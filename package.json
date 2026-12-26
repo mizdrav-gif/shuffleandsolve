@@ -1,0 +1,14 @@
+{
+  "name": "shuffleandsolve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && python3 tools/pdfs.py",
+    "test": "node tests/rules.test.mjs && node tests/wordsearch.test.mjs && node tests/sudoku.test.mjs && node tests/themes.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "esbuild": "^0.28.2"
+  }
+}
