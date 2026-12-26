@@ -549,7 +549,7 @@ page({
 });
 page({
   url: '/404.html', pageTitle: 'Page not found', description: 'That page is not here.', noindex: true,
-  body: '<div class="prose"><h1>That page is not in the deck</h1><p>The address may have changed. Try one of these instead.</p><p><a href="/solitaire/">Solitaire</a>, <a href="/word-search/">word search</a>, <a href="/sudoku/">sudoku</a> or the <a href="/">home page</a>.</p></div>',
+  body: '<div class="prose notfound"><h1>That page is not in the deck</h1><p>The address may have changed. Try one of these instead.</p><p><a href="/solitaire/">Solitaire</a>, <a href="/word-search/">word search</a>, <a href="/sudoku/">sudoku</a> or the <a href="/">home page</a>.</p></div>',
 });
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${URLS.sort().map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
