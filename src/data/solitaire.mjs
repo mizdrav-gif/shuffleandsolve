@@ -15,12 +15,6 @@ export const SOLITAIRE = [
       'Build the four foundations at the top right from ace to king, one suit on each. In the columns, stack cards downward and switch colors every time: a red 9 goes on a black 10, a black jack goes on a red queen.',
       'You can move a single face-up card or a whole stacked run. An empty column takes only a king, along with anything sitting on it. Tap the stock to turn over one card; when the stock runs out, tap again to start through it once more. You can pass through the deck as often as you like.',
     ],
-    tips: [
-      'Turn over face-down cards early, starting with the longest columns.',
-      'Do not empty a column unless a king is ready to move into it.',
-      'When two kings could fill a space, pick the color that lets you move more of the queens you can see.',
-      'Sending a card to a foundation is not always right. A 6 kept in the columns may be the only home for a red or black 5.',
-    ],
     faq: [
       ['Can every Klondike deal be won?', 'No. Some deals cannot be solved however carefully you play. Undo lets you go back and try another line before you give up on a deal.'],
       ['What does turn 1 mean?', 'Each tap on the stock turns over one card, so every card in the stock is available on every pass. In turn 3, three cards flip at once and only the top one is playable.'],
@@ -40,11 +34,6 @@ export const SOLITAIRE = [
       'The deal and the columns are the same as regular Klondike: seven columns, four foundations built from ace to king by suit, and columns built downward in alternating colors.',
       'The difference is the stock. Each tap turns over three cards, fanned out so you can see them, and only the top one can be played. Play it and the card beneath becomes available.',
       'When the stock is empty, tap it to turn the waste back over. There is no limit on passes.',
-    ],
-    tips: [
-      'Taking one card from the waste shifts which cards come up on the next pass. Use that to reach a card stuck in second or third place.',
-      'Before playing a waste card, look at whether skipping it now would expose a better card next time around.',
-      'Uncovering hidden column cards usually matters more than playing from the waste.',
     ],
     faq: [
       ['Is turn 3 harder than turn 1?', 'Yes. At any moment only a third of the stock is within reach, so you have to plan the order in which you take cards.'],
@@ -67,12 +56,6 @@ export const SOLITAIRE = [
       'Build a full run from king down to ace and it leaves the table by itself. Remove all eight runs to win. Any card or run can go into an empty column.',
       'Tap the stock to deal one card onto each of the ten columns. You cannot deal while a column is empty.',
     ],
-    tips: [
-      'Empty a column as early as you can. It is the most powerful space in the game.',
-      'Uncover face-down cards before dealing from the stock.',
-      'Start with runs that sit on top of short columns.',
-      'Use an empty column to reorder cards, then fill it before the next deal.',
-    ],
     faq: [
       ['How do I play spider solitaire?', 'Stack cards downward to build runs from king to ace. Full runs are removed. Deal from the stock when you have no useful moves, and clear all eight runs to win.'],
       ['How do I play in full screen?', 'Press Full screen above the table. Press Exit full screen or the Esc key to return.'],
@@ -93,12 +76,6 @@ export const SOLITAIRE = [
       'You may place a card on any card one rank higher, even of the other suit. Only runs of a single suit move together, so a heart sitting on a spade has to be moved on its own.',
       'A complete king-to-ace run of one suit is removed. Clear all eight runs to win.',
     ],
-    tips: [
-      'Prefer building on the same suit, even when a mixed move is available.',
-      'When you must mix suits, try to do it at the top of a column you will not need to move soon.',
-      'Keep at least one column easy to empty before each deal.',
-      'Undo is your friend: try a deal, look at the new cards, and go back to set up a better position first.',
-    ],
     faq: [
       ['How much harder is 2 suits than 1 suit?', 'A lot. Mixed runs cannot move as a block, so empty columns and careful ordering matter far more.'],
     ],
@@ -117,11 +94,6 @@ export const SOLITAIRE = [
       'Deal and layout are the same as other Spider games, using two full decks with all four suits.',
       'Cards go on any card one rank higher, but only same-suit runs move together. With four suits, mixed stacks happen constantly and untangling them is the whole puzzle.',
       'Each complete king-to-ace run in one suit leaves the table. Eight removed runs win the game.',
-    ],
-    tips: [
-      'Build same-suit pairs whenever you get the chance, even small ones.',
-      'Empty columns are temporary storage. Use them to split mixed stacks and rebuild them by suit.',
-      'Play high cards into empty columns carefully: a king there cannot move until its run is done.',
     ],
     faq: [
       ['Is 4-suit spider solitaire winnable?', 'Many deals can be won with patient play and undo, but it is far harder than 1 or 2 suits, and some deals may not be solvable.'],
@@ -143,12 +115,6 @@ export const SOLITAIRE = [
       'A free cell holds one card. You move one card at a time, but when there is enough space in the free cells and empty columns, you can drag a whole run and the game moves it for you.',
       'Press the game number to play a specific deal. Numbers from 1 to 1,000,000 use the Microsoft FreeCell shuffle, so deal 1 and deal 617 look exactly as they did on Windows.',
     ],
-    tips: [
-      'Look at the whole layout before your first move and find where the aces are buried.',
-      'Keep free cells open. Filling all four usually ends the game.',
-      'An empty column is worth more than a free cell, because it can hold a long run.',
-      'Try to start a run on a king in an empty column.',
-    ],
     faq: [
       ['Are all FreeCell games winnable?', 'Almost all. Of the original 32,000 Microsoft deals, only number 11982 has no solution.'],
       ['How many cards can I move at once?', 'With free cells open you can move one more card than the number of empty cells, and each empty column doubles that.'],
@@ -168,12 +134,6 @@ export const SOLITAIRE = [
       'The deal looks exactly like FreeCell: eight columns of face-up cards, four free cells and four foundations.',
       'The one change is the column rule. Cards are stacked downward in the same suit, so a 7 of clubs goes only on the 8 of clubs. Any card can fill an empty column.',
       'Foundations run from ace to king by suit. Game numbers give the same card layouts as FreeCell, though the rules make them a different puzzle.',
-      'Martin Gardner described the game in Scientific American in 1968, crediting it to C. L. Baker. FreeCell later grew out of it by switching to alternating colors.',
-    ],
-    tips: [
-      'Each card has only one place to go in the columns, so check where that card is before you move anything.',
-      'Empty a column early. It is the main way to get around the strict suit rule.',
-      'Do not fill free cells with cards whose next home is buried deep.',
     ],
     faq: [
       ["Is Baker's Game harder than FreeCell?", 'Yes, noticeably. With half as many places to put each card, many deals that are easy in FreeCell get stuck.'],
@@ -194,11 +154,6 @@ export const SOLITAIRE = [
       'Build down by suit in the columns and up from ace to king on the foundations. Only a king can move into an empty column.',
       'Runs can be moved together as long as the open cells allow it: one card more than the number of empty cells.',
     ],
-    tips: [
-      'Free the starting cell cards first, especially if they are low.',
-      'Keep at least a few cells open so you can shift longer runs.',
-      'Because only kings fill empty columns, clear a column only when a king can use it.',
-    ],
     faq: [
       ['Is Eight Off easy to win?', 'Most deals are winnable with careful play, mostly thanks to the eight cells.'],
     ],
@@ -217,11 +172,6 @@ export const SOLITAIRE = [
       'Ten columns of five face-up cards are dealt. The last two cards start in the two middle towers, which work like free cells.',
       'Stack cards downward in the same suit. Only kings can fill empty columns. Build the foundations from ace to king.',
       'Groups of cards move together when the empty towers leave enough room.',
-    ],
-    tips: [
-      'Plan around the kings. A king stuck in the middle of a column can block that suit for the whole game.',
-      'Do not fill both spare towers unless the move opens something important.',
-      'Short columns are the easiest to empty. Pick one that has a king you can bring back.',
     ],
     faq: [
       ['What are the towers?', 'They are four single-card storage spots. Two of them are occupied at the start of each deal.'],
@@ -242,11 +192,6 @@ export const SOLITAIRE = [
       'Build down in alternating colors and fill foundations from ace to king by suit. Only a king can move into an empty column.',
       'The special rule: you can pick up any face-up card together with all the cards on top of it, even if they are out of order. Only the card you pick up has to fit where you put it.',
     ],
-    tips: [
-      'Turn over hidden cards first, especially in the columns with many of them.',
-      'Free aces and twos before building long stacks.',
-      'Look for a move that empties a column only when you have a king waiting.',
-    ],
     faq: [
       ['How is Yukon different from Klondike?', 'There is no stock, more cards start face up, and you can move untidy groups.'],
     ],
@@ -265,11 +210,6 @@ export const SOLITAIRE = [
       'The deal is the same as Yukon: seven columns with one to six face-down cards and five face-up cards on top, except the first column, which has a single card.',
       'Stack cards downward in the same suit only. Any face-up card can be moved along with everything on it. Kings alone fill empty columns.',
       'Foundations are built from ace to king in each suit.',
-    ],
-    tips: [
-      'Every card has just one card it can go on. Find it before you make a move that buries it.',
-      'Watch for pairs that block each other, such as a 6 sitting on the 7 it needs in another column.',
-      'Undo early and often. Small choices at the start decide most games.',
     ],
     faq: [
       ['Why is Russian solitaire so hard?', 'Building by suit cuts the legal moves roughly in half compared with Yukon, so blocked positions appear quickly.'],
@@ -290,11 +230,6 @@ export const SOLITAIRE = [
       'In the columns you can place a card on the same suit one rank higher or one rank lower. A 7 of diamonds goes on the 6 or the 8 of diamonds.',
       'Move any face-up card with everything on top of it. Empty columns take kings. Foundations run from ace to king.',
     ],
-    tips: [
-      'Use the up-or-down rule to park a card temporarily, then bring it back.',
-      'Think about how a run will end: sending cards to foundations works best from the top of a descending run.',
-      'Uncover face-down cards before rearranging runs that already work.',
-    ],
     faq: [
       ['Can I change direction within one column?', 'Yes. A column can climb and then come back down, as long as each step is one rank in the same suit.'],
     ],
@@ -313,12 +248,6 @@ export const SOLITAIRE = [
       'Seven columns of seven cards are dealt. In the first four columns, the first three cards are face down. Three cards are set aside as the stock.',
       'Stack cards downward in the same suit. Any face-up card can be moved with everything above it. Only kings fill empty columns.',
       'When you want them, deal the three stock cards onto the first three columns. A complete run from king to ace in one suit is removed. Remove all four to win.',
-    ],
-    tips: [
-      'Turn over the face-down cards in the first four columns as soon as you can.',
-      'Save the stock until you have used your best moves, since it lands on top of your work.',
-      'Watch for a card trapped under the very card it needs to go on. Untangle those before they spread.',
-      'An empty column is only useful if a king can move there.',
     ],
     faq: [
       ['When should I deal the three extra cards?', 'When you run out of moves that reveal cards, or when you can see that they will not block a run you are building.'],
@@ -339,11 +268,6 @@ export const SOLITAIRE = [
       'Fill eight foundations from ace to king by suit. In the columns, build downward in the same suit. Any card can go into an empty column.',
       'Cards move one at a time, although the game moves short runs for you when empty columns make it possible. Turn stock cards one by one onto the waste. You only get one pass.',
     ],
-    tips: [
-      'Empty a column as soon as possible and keep it open as long as you can.',
-      'Play from the columns before turning the next stock card.',
-      'Do not bury an ace or a two under cards you cannot move again.',
-    ],
     faq: [
       ['Is Forty Thieves difficult?', 'Yes. It is one of the harder solitaire games, and most deals are lost without careful planning.'],
     ],
@@ -362,11 +286,6 @@ export const SOLITAIRE = [
       'Seven columns of five face-up cards are dealt. One card starts the waste pile and the other 16 form the stock.',
       'Move the bottom card of any column to the waste if it is one rank higher or lower than the card there. Suits do not matter. A queen can go on a king, but kings and aces do not wrap around.',
       'When nothing fits, turn a stock card. There is a single pass. Clear all seven columns to win. Each card in an unbroken chain scores one point more than the one before.',
-    ],
-    tips: [
-      'Before you move, count how long a chain each choice could start.',
-      'A king only takes a queen, so clear kings when a queen is ready to follow or precede them.',
-      'Work down the longest columns so the game stays balanced.',
     ],
     faq: [
       ['Why is it called golf solitaire?', 'In the traditional card game you count the cards left on the table and, as in golf, try to keep that number low. Here you also collect points for long chains.'],
@@ -387,11 +306,6 @@ export const SOLITAIRE = [
       'Tap any uncovered card that is one rank higher or lower than the waste card. Suits do not matter, and the deck wraps around: a king goes on an ace and an ace goes on a king.',
       'When you are stuck, turn a stock card, which ends your streak. There is one pass through the stock. Clear every card from the peaks to win.',
     ],
-    tips: [
-      'When two cards could be played, pick the one that uncovers more cards.',
-      'Look for chains that go up and then down again to keep a streak alive.',
-      'Try not to use stock cards while a playable card is still on the peaks.',
-    ],
     faq: [
       ['How does scoring work?', 'Each card in a streak scores one more point than the last: 1, then 2, then 3. Drawing from the stock starts the streak over.'],
     ],
@@ -410,11 +324,6 @@ export const SOLITAIRE = [
       'Twenty-eight cards are dealt face up into a seven-row pyramid, and the other 24 form the stock.',
       'Remove two uncovered cards whose values add up to 13. Aces count as 1, jacks as 11, queens as 12. A king is worth 13 on its own, so tap it to remove it.',
       'A card is uncovered when no card overlaps it from below. Turn stock cards one at a time onto the waste; the top waste card can pair with a pyramid card. You may go through the stock three times. Clear the pyramid to win.',
-    ],
-    tips: [
-      'Before removing a pair, check which cards it frees.',
-      'Avoid using a card from the pyramid when the same value is available from the waste and the pyramid card is not blocking anything.',
-      'If every partner of a card sits underneath it in the pyramid, it can never be removed. Spot those early.',
     ],
     faq: [
       ['What pairs add up to 13?', 'Queen and ace, jack and 2, 10 and 3, 9 and 4, 8 and 5, and 7 and 6. Kings are removed alone.'],

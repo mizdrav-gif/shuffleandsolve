@@ -248,7 +248,7 @@ export function createWordSearch(root, config) {
     const title = config.title();
     const words = [...puzzle.placed].sort((a, b) => a.letters.localeCompare(b.letters)).map((p) => `<li>${esc(p.text)}</li>`).join('');
     printArea(
-      `<section class="sheet"><h1>${esc(title)}</h1><p class="sheet-name">Name: <span></span> Date: <span></span></p>`
+      `<section class="sheet${puzzle.placed.length > 20 ? ' sheet-long' : ''}"><h1>${esc(title)}</h1><p class="sheet-name">Name: <span></span> Date: <span></span></p>`
       + `${puzzleSvg(puzzle, false)}<p class="sheet-note">${LEVEL_NOTES[puzzle.level]}</p><ul class="sheet-words">${words}</ul>`
       + `<p class="sheet-foot">shuffleandsolve.com</p></section>`
       + `<section class="sheet"><h1>${esc(title)}: answer key</h1>${puzzleSvg(puzzle, true)}<p class="sheet-foot">shuffleandsolve.com</p></section>`,

@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { SOLITAIRE } from './src/data/solitaire.mjs';
+import { GUIDES } from './src/data/solitaire-guides.mjs';
 import { THEMES } from './src/data/themes.mjs';
+import { NOTES, CAPITALS } from './src/data/theme-notes.mjs';
 import * as PAGES from './src/data/pages.mjs';
-import { Game, GEOMETRY, range } from './src/js/solitaire/rules.js';
+import { Game, GEOMETRY, VARIANTS, range } from './src/js/solitaire/rules.js';
 import { LAYOUT, PATHS } from './src/js/solitaire/layouts.js';
 import { reserve } from './src/js/solitaire/reserve.js';
 import { generate as makeSearch, seeded, sample, clean } from './src/js/wordsearch/generator.js';
@@ -149,8 +151,12 @@ ${scripts.map((s) => `<script type="module" src="${s}"></script>`).join('\n')}
   }
 }
 
-const paragraphs = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('');
-const faqBlock = (faq) => (faq?.length ? `<h2>Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}` : '');
+// [text](/path/) in the page copy becomes a link to our own page.
+const rich = (text) => esc(text).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+const paragraphs = (list) => list.map((p) => `<p>${rich(p)}</p>`).join('');
+const table = (head, rows, cls) => `<div class="table-wrap"><table class="${cls}">${head ? `<thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+const faqBlock = (faq) => (faq?.length ? `<h2>Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${rich(a)}</p>`).join('')}` : '');
+const extraSections = (p) => `${(p.sections || []).map(([h, ps]) => `<h2>${esc(h)}</h2>${paragraphs(ps)}`).join('')}${faqBlock(p.faq)}`;
 const noscript = '<noscript><p>This game needs JavaScript. Turn it on in your browser settings to play.</p></noscript>';
 
 // ------------------------------------------------------------------ solitaire
@@ -259,6 +265,14 @@ function layoutFigure(g) {
   return `<figure class="shot"><img src="/img/${g.slug}-layout.webp" width="${size.w}" height="${size.h}" loading="lazy" decoding="async" alt="${esc(`${g.name} layout: ${LAYOUT_ALT[g.id]}`)}"><figcaption>The opening layout of ${esc(g.name)}, deal 1. <a href="/${g.slug}/?game=1">Play this deal</a>.</figcaption></figure>`;
 }
 
+// FreeCell's "how many cards can I move" answer: (open cells + 1) doubled per empty column.
+function moveTable() {
+  const rows = [4, 3, 2, 1, 0].map((free) => [String(free), ...[0, 1, 2].map((cols) => String((free + 1) * 2 ** cols))]);
+  return `<h2>How many cards you can move at once</h2>
+<p>The game moves a run for you when it could be done one card at a time. Open free cells add one card each, and every empty column doubles the total. An empty column you are moving into does not count.</p>
+${table(['Open free cells', 'No empty column', '1 empty column', '2 empty columns'], rows, 'moves')}`;
+}
+
 for (const g of SOLITAIRE) {
   page({
     url: `/${g.slug}/`,
@@ -272,9 +286,12 @@ for (const g of SOLITAIRE) {
 <p class="lede">${esc(g.intro)}</p>
 ${solitaireGame(g)}
 <div class="prose">
+<h2>${esc(g.name)} at a glance</h2>
+${table(null, [...GUIDES[g.id].glance, ['Difficulty', GUIDES[g.id].difficulty]].map(([k, v]) => [esc(k), esc(v)]), 'glance')}
 <h2>How to play ${esc(g.name)}</h2>${layoutFigure(g)}${paragraphs(g.how)}
-<h2>Tips</h2><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-${faqBlock(g.faq)}
+<h2>${esc(GUIDES[g.id].strategy[0])}</h2>${paragraphs(GUIDES[g.id].strategy[1])}
+${GUIDES[g.id].moves ? moveTable() : ''}${GUIDES[g.id].background ? `<h2>${esc(GUIDES[g.id].background[0])}</h2>${paragraphs(GUIDES[g.id].background[1])}` : ''}
+${faqBlock([...g.faq, ...(GUIDES[g.id].faq || [])])}
 </div>
 <h2>Try next</h2>${tiles(g.related)}`,
   });
@@ -295,6 +312,8 @@ ${faqBlock(g.faq)}
 ${solitaireGame(solitaireById.klondike)}
 <h2>All solitaire games</h2>${tiles(SOLITAIRE.map((g) => g.id))}
 <div class="prose">
+<h2>Compare all ${SOLITAIRE.length} games</h2>
+${table(['Game', 'Decks', 'Difficulty', 'In short'], SOLITAIRE.map((g) => [`<a href="/${g.slug}/">${esc(g.name)}</a>`, String(VARIANTS[g.id].decks), GUIDES[g.id].difficulty, esc(g.blurb)]), 'compare')}
 <h2>Which solitaire should you try?</h2>${P.choose.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 ${faqBlock(P.faq)}
 </div>`,
@@ -336,6 +355,16 @@ for (const t of THEMES) {
 const sheetPreview = (name, pdf, alt, caption) => `<figure class="preview"><a href="/pdf/${pdf}" download><img src="/img/${name}-printable.webp" width="850" height="1100" loading="lazy" decoding="async" alt="${esc(alt)}"></a><figcaption>${caption}</figcaption></figure>`;
 const thumb = (name) => `<img class="thumb" src="/img/thumb/${name}.webp" width="54" height="70" loading="lazy" decoding="async" alt="">`;
 
+const term = (w) => (w === 'jack o lantern' ? 'Jack-o’-lantern' : w[0].toUpperCase() + w.slice(1));
+function themeNotes(t) {
+  const n = NOTES[t.slug];
+  let out = `<h2>Ways to use it</h2><p>${rich(n.use)}</p>`;
+  if (n.tips) out += `<h2>Printing tips</h2><ul>${n.tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}</ul>`;
+  if (n.words) out += `<h2>${esc(n.heading || 'Words worth knowing')}</h2><dl class="defs">${n.words.map(([w, d]) => `<dt>${esc(term(w))}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`;
+  if (n.capitals) out += `<h2>All 50 state capitals</h2><ul class="capitals">${CAPITALS.map(([s, c]) => `<li><b>${s}</b> ${c}</li>`).join('')}</ul>`;
+  return out;
+}
+
 const groupNames = { holiday: 'Holidays', season: 'Seasons', grade: 'By grade', audience: 'For adults, seniors and kids', topic: 'Topics' };
 
 for (const t of THEMES) {
@@ -361,6 +390,7 @@ ${sheetPreview(t.slug, `${t.slug}.pdf`, `${t.name} printable: page 1 of the PDF 
 <p>The PDF has three different puzzles and an answer key on US Letter paper. Print prints the puzzle on your screen instead.</p>
 <div class="downloads"><a class="btn btn-primary" href="${pdf}" download>Download ${esc(t.name)} PDF</a></div>
 <h2>About this puzzle</h2><p>${esc(t.about)}</p>
+${themeNotes(t)}
 <h2>Words used in these puzzles</h2>
 </div>
 <ul class="words-all">${t.words.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
@@ -381,7 +411,7 @@ ${sheetPreview(t.slug, `${t.slug}.pdf`, `${t.name} printable: page 1 of the PDF 
     body: `<h1>${P.h1}</h1>
 <p class="lede">${esc(P.intro)}</p>
 ${searchGame({ title: 'Word Search', words: P.words, count: 16, size: 13, level: 'medium' }, '')}
-<div class="prose"><h2>How to play</h2>${paragraphs(P.how)}</div>
+<div class="prose"><h2>How to play</h2>${paragraphs(P.how)}${extraSections(P)}</div>
 ${Object.entries(groupNames).map(([key, label]) => `<h2>${label}</h2>${chips(THEMES.filter((t) => t.group === key))}`).join('')}
 <div class="prose"><h2>Make your own</h2><p>Use the <a href="/word-search-maker/">word search maker</a> to turn your own word list into a printable puzzle.</p></div>`,
   });
@@ -415,7 +445,7 @@ ${Object.entries(groupNames).map(([key, label]) => `<h2>${label}</h2>${chips(THE
 </section>
 ${noscript}
 <div class="prose"><h2>How the maker works</h2>${paragraphs(P.how)}
-<h2>Ideas for your list</h2><ul>${P.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`,
+<h2>Ideas for your list</h2><ul>${P.ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${faqBlock(P.faq)}</div>`,
   });
 }
 
@@ -431,7 +461,8 @@ ${noscript}
     body: `<h1>${P.h1}</h1>
 <p class="lede">${esc(P.intro)}</p>
 <p>Want your own words? Use the <a href="/word-search-maker/">word search maker</a>.</p>
-${['holiday', 'season', 'grade', 'audience', 'topic'].map((key) => `<h2>${groupNames[key]}</h2>${rows(THEMES.filter((t) => t.group === key))}`).join('')}`,
+${['holiday', 'season', 'grade', 'audience', 'topic'].map((key) => `<h2>${groupNames[key]}</h2>${rows(THEMES.filter((t) => t.group === key))}`).join('')}
+<div class="prose">${extraSections(P)}</div>`,
   });
 }
 
@@ -498,7 +529,7 @@ for (const key of ['sudoku', 'easy', 'hard']) {
     body: `<h1>${P.h1}</h1>
 <p class="lede">${esc(P.intro)}</p>
 ${sudokuGame(9, P.level)}
-<div class="prose">${P.sections.map(([h, ps]) => `<h2>${h}</h2>${paragraphs(ps)}`).join('')}</div>
+<div class="prose">${extraSections(P)}</div>
 <h2>Printable ${key === 'sudoku' ? 'sudoku' : P.level + ' sudoku'}</h2>
 ${sheetRows((s) => s.n === 9 && (key === 'sudoku' ? s.perPage === 4 : s.level === P.level))}
 <p><a href="/printable-sudoku/">Make your own sheet</a> with 1, 2, 4 or 6 puzzles per page.</p>
@@ -521,7 +552,7 @@ ${sheetRows((s) => s.n === 9 && (key === 'sudoku' ? s.perPage === 4 : s.level ==
 ${printer([9])}
 <h2>Ready-made PDFs</h2>
 ${sheetRows((s) => s.n === 9)}
-<div class="prose"><h2>About these sheets</h2>${paragraphs(P.about)}</div>
+<div class="prose"><h2>About these sheets</h2>${paragraphs(P.about)}${extraSections(P)}</div>
 <ul class="chips"><li><a href="/sudoku/">Play online</a></li><li><a href="/printable-sudoku-for-kids/">Sudoku for kids</a></li><li><a href="/printable-word-search/">Printable word search</a></li></ul>`,
   });
 }
@@ -542,7 +573,7 @@ ${sheetRows((s) => s.n !== 9)}
 ${printer([4, 6])}
 <h2>Play a 6 by 6 puzzle</h2>
 ${sudokuGame(6, 'easy')}
-<div class="prose"><h2>For parents and teachers</h2>${paragraphs(P.about)}</div>`,
+<div class="prose"><h2>For parents and teachers</h2>${paragraphs(P.about)}${extraSections(P)}</div>`,
   });
 }
 
@@ -607,7 +638,7 @@ ${script}`,
 page({
   url: '/about/', pageTitle: PAGES.ABOUT.title, description: PAGES.ABOUT.description,
   crumbs: [['About', '/about/']],
-  body: `<div class="prose"><h1>${PAGES.ABOUT.h1}</h1>${paragraphs(PAGES.ABOUT.body)}</div>`,
+  body: `<div class="prose"><h1>${PAGES.ABOUT.h1}</h1>${paragraphs(PAGES.ABOUT.body)}${extraSections(PAGES.ABOUT)}</div>`,
 });
 page({
   url: '/privacy/', pageTitle: PAGES.PRIVACY.title, description: PAGES.PRIVACY.description,

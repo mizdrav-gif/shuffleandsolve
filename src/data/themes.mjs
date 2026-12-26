@@ -66,7 +66,7 @@ export const THEMES = [
     slug: 'word-search-2nd-grade', name: 'Word Search for 2nd Grade', short: '2nd grade', group: 'grade',
     size: 11, level: 'easy', count: 10, kids: true, large: true,
     description: 'Free 2nd grade word search printables with answers. Ten grade-level words per puzzle, play online or download PDF.',
-    intro: 'Ten two-syllable words for confident early readers.',
+    intro: 'Ten words from everyday second grade reading, such as pencil, rabbit and school.',
     about: 'Words like pencil, rabbit and garden give second graders practice with double consonants and two-syllable words. After finding them all, ask students to pick three and use each in a sentence.',
     words: list('apple, house, school, friend, water, planet, rabbit, flower, pencil, animal, garden, summer, winter, puppy, tiger, cloud, river, train, bread, smile, button, monkey, window, basket'),
   },

@@ -232,6 +232,21 @@ p { margin: 0 0 1rem; }
 .previews a { display: block; text-align: center; font-weight: 700; text-decoration: none; }
 .previews img { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; border-radius: 4px; background: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
 @media (max-width: 599px) { .previews { grid-template-columns: repeat(2, minmax(0, 170px)); } }
+.table-wrap { overflow-x: auto; margin: 0.5rem 0 1rem; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); }
+.prose thead th { border-bottom: 2px solid var(--ink); }
+.prose table.glance th { width: 9rem; }
+.prose table.moves td, .prose table.moves th { text-align: center; }
+.defs { margin: 0.5rem 0 1rem; }
+.defs dt { font-weight: 700; }
+.defs dd { margin: 0 0 0.6rem; }
+.capitals { columns: 2 10.5rem; padding-left: 0; list-style: none; font-size: 0.95rem; }
+.capitals li { margin: 0 0 0.3rem; break-inside: avoid; }
+@media (max-width: 379px) {
+  .prose table.compare { font-size: 0.82rem; }
+  .prose table.compare th, .prose table.compare td { padding-left: 0.3rem; padding-right: 0.3rem; }
+}
 .rows .thumb { flex: none; width: 54px; height: 70px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
 figure.shot, figure.preview { margin: 1rem 0 1.25rem; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -271,6 +286,8 @@ figure figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; 
   .sheet-note { font-size: 10pt; margin: 8pt 0; }
   .sheet-words { columns: 4; list-style: none; padding: 0; margin: 0; text-align: left; text-transform: capitalize; font-size: 13pt; }
   .sheet-foot { font-size: 9pt; color: #555; margin-top: 10pt; }
+  .sheet-long > .sheet-grid { width: 6in; max-height: 6in; }
+  .sheet-long .sheet-words { columns: 5; font-size: 10.5pt; line-height: 1.35; }
   .sheet-set { display: grid; gap: 0.3in; justify-items: center; }
   .sheet-set figure { margin: 0; width: 100%; }
   .sheet-set .sheet-grid { display: block; margin: 0 auto; width: 100%; height: auto; }

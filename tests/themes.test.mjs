@@ -1,4 +1,5 @@
 // Run with: node tests/themes.test.mjs
+import { NOTES, CAPITALS } from '../src/data/theme-notes.mjs';
 import assert from 'node:assert/strict';
 import { THEMES } from '../src/data/themes.mjs';
 import { generate, clean, seeded } from '../src/js/wordsearch/generator.js';
@@ -24,3 +25,13 @@ for (const t of THEMES) {
   if (skipped || grown > 3) worst.push([t.slug, skipped, grown]);
 }
 console.log(THEMES.length, 'themes checked; skipped words or enlarged grids:', worst);
+
+// Every theme has its extra copy, and every explained word really is in that puzzle's list.
+for (const t of THEMES) {
+  const n = NOTES[t.slug];
+  if (!n || !n.use) throw new Error('no notes for ' + t.slug);
+  for (const [w] of n.words || []) if (!t.words.includes(w)) throw new Error(`${t.slug}: "${w}" is not in the word list`);
+}
+for (const slug of Object.keys(NOTES)) if (!THEMES.some((t) => t.slug === slug)) throw new Error('notes for unknown theme ' + slug);
+if (CAPITALS.length !== 50) throw new Error('expected 50 capitals');
+console.log('theme notes checked');
