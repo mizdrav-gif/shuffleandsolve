@@ -8,6 +8,7 @@ import { GUIDES } from './src/data/solitaire-guides.mjs';
 import { THEMES } from './src/data/themes.mjs';
 import { NOTES, CAPITALS } from './src/data/theme-notes.mjs';
 import * as PAGES from './src/data/pages.mjs';
+import { PINS, BOARDS, PIN_VERIFY } from './src/data/pins.mjs';
 import { Game, GEOMETRY, VARIANTS, range } from './src/js/solitaire/rules.js';
 import { LAYOUT, PATHS } from './src/js/solitaire/layouts.js';
 import { reserve } from './src/js/solitaire/reserve.js';
@@ -122,7 +123,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#155e63">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
+${url === '/' ? `<meta name="p:domain_verify" content="${PIN_VERIFY}">\n` : ''}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
@@ -657,6 +658,17 @@ page({
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${URLS.sort().map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod[u][1]}</lastmod>${IMAGES.get(u).map((src) => `<image:image><image:loc>${SITE}${src}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(URLS.map((u) => [u, lastmod[u]])), null, 1) + '\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// ------------------------------------------------------------------ Pinterest feeds
+for (const [key, board] of Object.entries(BOARDS)) {
+  const items = PINS.filter((pin) => pin.board === key).map((pin) => {
+    if (!URLS.includes(pin.path)) throw new Error(`pin links to a missing page: ${pin.path}`);
+    const file = `/pins/${pin.image}.jpg`;
+    const size = fs.statSync(`src/static${file}`).size;
+    return `<item><title>${esc(pin.title)}</title><link>${SITE}${pin.path}</link><guid isPermaLink="false">${pin.image}</guid><pubDate>${new Date(pin.date).toUTCString()}</pubDate><description>${esc(pin.text)}</description><enclosure url="${SITE}${file}" length="${size}" type="image/jpeg"/><media:content url="${SITE}${file}" medium="image" type="image/jpeg" width="1000" height="1500"/></item>`;
+  });
+  write(`pinterest/${key}.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n<title>${esc(board.name)} | ${esc(NAME)}</title>\n<link>${SITE}/</link>\n<description>${esc(board.description)}</description>\n<language>en-us</language>\n${items.join('\n')}\n</channel>\n</rss>\n`);
+}
 
 fs.mkdirSync('build', { recursive: true });
 fs.writeFileSync('build/print.json', JSON.stringify(print));
