@@ -6,8 +6,9 @@ import crypto from 'node:crypto';
 import { SOLITAIRE } from './src/data/solitaire.mjs';
 import { THEMES } from './src/data/themes.mjs';
 import * as PAGES from './src/data/pages.mjs';
-import { Game, GEOMETRY } from './src/js/solitaire/rules.js';
+import { Game, GEOMETRY, range } from './src/js/solitaire/rules.js';
 import { LAYOUT, PATHS } from './src/js/solitaire/layouts.js';
+import { reserve } from './src/js/solitaire/reserve.js';
 import { generate as makeSearch, seeded, sample, clean } from './src/js/wordsearch/generator.js';
 import { generate as makeSudoku } from './src/js/sudoku/generator.js';
 
@@ -183,14 +184,38 @@ const solitaireById = Object.fromEntries(SOLITAIRE.map((g) => [g.id, g]));
 const tile = (g) => `<li><a class="tile" href="/${g.slug}/"><span class="tile-corner${g.suit % 2 ? ' red' : ''}" aria-hidden="true">${g.rank}${suit(g.suit)}</span>${diagram(g.id)}<span class="tile-name">${esc(g.name)}</span><span class="tile-note">${esc(g.blurb)}</span></a></li>`;
 const tiles = (ids) => `<ul class="tiles">${ids.map((id) => tile(solitaireById[id])).join('')}</ul>`;
 
+// Phones show the full screen button as an icon (arrows out, or in while full screen).
+const FULL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-open" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="i-close" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
+// Sizes of the opening deal, for the inline script that holds the table's height.
+const RESERVE = esbuild.transformSync(`${reserve}`, { minify: true }).code.trim().replace(/;$/, '');
+function reserveScript(id) {
+  const L = LAYOUT[id];
+  const game = new Game(id, 1);
+  const p = { id, cols: L.cols, tall: L.tall };
+  if (L.step) {
+    p.step = L.step;
+    p.peak = Math.max(...GEOMETRY[game.v.type].map((g) => g.y));
+  } else {
+    p.rows = (L.top || []).length;
+    if (L.bottom) p.bottom = 1;
+    const piles = range(game.v.tableau).map((i) => {
+      const pile = game.piles['t' + i];
+      const ups = pile.slice(0, -1).filter((c) => c.up).length;
+      return [ups, Math.max(0, pile.length - 1 - ups)];
+    });
+    p.piles = [...new Map(piles.map((x) => [String(x), x])).values()];
+  }
+  return `<script>(${RESERVE})(document.currentScript.previousElementSibling,${json(p)})</script>`;
+}
+
 function solitaireGame(g) {
   const score = g.id === 'golf' || g.id === 'tripeaks' ? '<span>Score <b data-stat="score">0</b></span>' : '';
   const stock = LAYOUT[g.id].bottom?.s !== undefined || (LAYOUT[g.id].top || []).some((r) => r.s !== undefined);
-  return `<section class="game" data-game="${g.id}" aria-label="${esc(g.name)}">
-<div class="game-bar"><button type="button" class="btn-primary" data-act="new">New game</button><button type="button" data-act="undo" disabled>Undo</button><button type="button" data-act="hint">Hint</button><button type="button" data-act="restart">Restart</button><button type="button" class="btn-primary" data-act="finish" hidden>Finish</button><button type="button" data-act="full">Full screen</button>
+  return `<section class="game solitaire" data-game="${g.id}" aria-label="${esc(g.name)}">
+<div class="game-bar"><button type="button" class="btn-primary" data-act="new">New game</button><button type="button" data-act="undo" disabled>Undo</button><button type="button" data-act="hint">Hint</button><button type="button" data-act="restart">Restart</button><button type="button" class="btn-primary" data-act="finish" hidden>Finish</button><button type="button" class="btn-full" data-act="full" title="Full screen">${FULL_ICON}<span class="full-label">Full screen</span></button>
 <div class="game-stats"><span>Time <b data-stat="time">0:00</b></span><span>Moves <b data-stat="moves">0</b></span>${score}<button type="button" class="linkish" data-act="number" title="Choose a deal number">Deal <b data-stat="deal">1</b></button></div></div>
 <form class="deal-form" hidden><input type="number" min="1" max="1000000" inputmode="numeric" aria-label="Deal number" placeholder="Deal number"><button type="submit">Deal</button></form>
-<div class="table"></div>
+<div class="table"></div>${reserveScript(g.id)}
 <p class="game-msg" aria-live="polite"></p>
 <p class="game-record"></p>
 <p class="keys">Keys: H for a hint, U to undo${stock ? ', D to deal from the stock' : ''}.</p>
@@ -377,7 +402,7 @@ function sudokuGame(size, level) {
   return `<section class="game su" data-game="sudoku" data-size="${size}" data-level="${level}" data-bank="${BANK}" aria-label="Sudoku">
 <div class="game-bar"><button type="button" class="btn-primary" data-act="new">New puzzle</button><label>Level <select data-act="level">${levels.map((l) => `<option value="${l}"${l === level ? ' selected' : ''}>${LEVEL_LABEL[l]}</option>`).join('')}</select></label><button type="button" data-act="check">Check</button><button type="button" data-act="print">Print</button>
 <div class="game-stats"><span>Time <b data-stat="time">0:00</b></span></div></div>
-<div class="su-wrap"><div class="su-grid" role="grid" aria-label="Sudoku grid"></div>
+<div class="su-wrap"><div class="su-grid" role="group" aria-label="Sudoku grid"></div>
 <div class="su-pad"><div class="su-digits"></div><div class="su-tools"><button type="button" data-act="notes" aria-pressed="false">Notes</button><button type="button" data-act="erase">Erase</button><button type="button" data-act="undo">Undo</button><button type="button" data-act="hint">Hint</button></div></div></div>
 <p class="game-msg" aria-live="polite"></p>
 </section>

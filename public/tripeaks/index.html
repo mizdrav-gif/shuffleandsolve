@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/atkinson-hyperlegible-latin-400-normal-5OFXTX2X.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/bricolage-grotesque-latin-wght-normal-5YFTPSLR.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site-EGOHKIKF.css">
+<link rel="stylesheet" href="/assets/site-ZQM5QLEG.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shuffleandsolve.com/"},{"@type":"ListItem","position":2,"name":"Solitaire","item":"https://shuffleandsolve.com/solitaire/"},{"@type":"ListItem","position":3,"name":"TriPeaks Solitaire","item":"https://shuffleandsolve.com/tripeaks/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TriPeaks Solitaire","url":"https://shuffleandsolve.com/tripeaks/","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
@@ -30,11 +30,11 @@
 <main id="main" class="wrap">
 <h1>TriPeaks Solitaire</h1>
 <p class="lede">Clear three little peaks and build long streaks for bigger scores.</p>
-<section class="game" data-game="tripeaks" aria-label="TriPeaks Solitaire">
-<div class="game-bar"><button type="button" class="btn-primary" data-act="new">New game</button><button type="button" data-act="undo" disabled>Undo</button><button type="button" data-act="hint">Hint</button><button type="button" data-act="restart">Restart</button><button type="button" class="btn-primary" data-act="finish" hidden>Finish</button><button type="button" data-act="full">Full screen</button>
+<section class="game solitaire" data-game="tripeaks" aria-label="TriPeaks Solitaire">
+<div class="game-bar"><button type="button" class="btn-primary" data-act="new">New game</button><button type="button" data-act="undo" disabled>Undo</button><button type="button" data-act="hint">Hint</button><button type="button" data-act="restart">Restart</button><button type="button" class="btn-primary" data-act="finish" hidden>Finish</button><button type="button" class="btn-full" data-act="full" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-open" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="i-close" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span class="full-label">Full screen</span></button>
 <div class="game-stats"><span>Time <b data-stat="time">0:00</b></span><span>Moves <b data-stat="moves">0</b></span><span>Score <b data-stat="score">0</b></span><button type="button" class="linkish" data-act="number" title="Choose a deal number">Deal <b data-stat="deal">1</b></button></div></div>
 <form class="deal-form" hidden><input type="number" min="1" max="1000000" inputmode="numeric" aria-label="Deal number" placeholder="Deal number"><button type="submit">Deal</button></form>
-<div class="table"></div>
+<div class="table"></div><script>(function reserve(c,t){const M=c.clientWidth;try{const n=JSON.parse(localStorage.getItem("ss-save-"+t.id)),r=Math.floor(+new URLSearchParams(location.search).get("game"));if(n&&n.h&&n.w===M&&(!r||r===n.seed)){c.style.height=n.h+"px";return}}catch{}const h=Math.max(3,Math.min(14,Math.round(M*.011))),s=Math.max(6,h);let a=Math.floor((M-s*2-h*(t.cols-1))/t.cols);a=Math.min(a,t.cols>=10?88:104),t.step&&(a=Math.min(a,Math.floor(window.innerHeight*.8/(t.tall*1.42)))),a=Math.max(a,26);const o=Math.round(a*1.42),l=Math.round(a*(a<58?.42:.3)),m=Math.max(Math.round(o*.27),Math.round(l*1.3)),u=Math.max(4,Math.round(o*.12)),i=s+(t.rows?t.rows*(o+h)+h:0);let e=s;if(t.step)e=s+Math.round(t.peak*o*t.step)+o+h*2+o;else{const n=Math.max(Math.round(o*4.4),Math.round(window.innerHeight*.86)-i);for(const[r,w]of t.piles){const d=r*m+w*u,x=d+o>n?Math.max(.3,(n-o)/d):1;e=Math.max(e,i+d*x+o)}t.bottom&&(e=Math.max(e,i+m*4+o+h*3+o))}c.style.height=Math.max(Math.round(e+s),Math.round(o*(t.step||t.bottom?3.2:3.9)))+"px"})(document.currentScript.previousElementSibling,{"id":"tripeaks","cols":10,"tall":3.8,"step":0.5,"peak":3})</script>
 <p class="game-msg" aria-live="polite"></p>
 <p class="game-record"></p>
 <p class="keys">Keys: H for a hint, U to undo, D to deal from the stock.</p>
@@ -49,6 +49,6 @@
 </main>
 <footer class="site-foot"><div class="wrap"><div class="foot-cols"><div><h2>Solitaire</h2><ul><li><a href="/klondike/">Klondike solitaire</a></li><li><a href="/spider-solitaire/">Spider solitaire</a></li><li><a href="/freecell/">FreeCell</a></li><li><a href="/tripeaks/">TriPeaks</a></li><li><a href="/pyramid-solitaire/">Pyramid</a></li><li><a href="/solitaire/">All solitaire games</a></li></ul></div><div><h2>Puzzles</h2><ul><li><a href="/word-search/">Word search</a></li><li><a href="/sudoku/">Sudoku</a></li><li><a href="/easy-sudoku/">Easy sudoku</a></li><li><a href="/hard-sudoku/">Hard sudoku</a></li><li><a href="/word-search-maker/">Word search maker</a></li></ul></div><div><h2>Printables</h2><ul><li><a href="/printable-word-search/">Printable word search</a></li><li><a href="/large-print-word-search/">Large print word search</a></li><li><a href="/word-search-for-seniors/">Word search for seniors</a></li><li><a href="/printable-sudoku/">Printable sudoku</a></li><li><a href="/printable-sudoku-for-kids/">Sudoku for kids</a></li></ul></div><div><h2>Seasonal</h2><ul><li><a href="/new-year-word-search/">New Year</a></li><li><a href="/winter-word-search/">Winter</a></li><li><a href="/valentines-word-search/">Valentine's Day</a></li><li><a href="/christmas-word-search/">Christmas</a></li><li><a href="/thanksgiving-word-search/">Thanksgiving</a></li></ul></div></div>
 <p class="foot-note">Shuffle &amp; Solve. Free games and printable puzzles. <a href="/about/">About</a>. <a href="/privacy/">Privacy</a>.</p></div></footer>
-<script type="module" src="/assets/solitaire-XKBZDAJF.js"></script>
+<script type="module" src="/assets/solitaire-S7QQW5MG.js"></script>
 </body>
 </html>

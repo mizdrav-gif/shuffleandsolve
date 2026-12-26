@@ -255,7 +255,7 @@ export function mountSolitaire(root) {
         el.setAttribute('role', 'button');
       } else {
         el.removeAttribute('tabindex');
-        el.removeAttribute('role');
+        el.setAttribute('role', 'img');
       }
       el.setAttribute('aria-label', card.up ? cardName(card) : 'face-down card');
     });
@@ -298,7 +298,7 @@ export function mountSolitaire(root) {
 
   function save() {
     if (game.isWon()) return store.drop(saveKey);
-    store.set(saveKey, { seed: game.seed, now: game.snapshot(), history: game.history.slice(-80), moves: game.moves, seconds });
+    store.set(saveKey, { seed: game.seed, now: game.snapshot(), history: game.history.slice(-80), moves: game.moves, seconds, h: parseInt(table.style.height, 10) || 0, w: table.clientWidth });
   }
 
   function afterMove() {
@@ -511,7 +511,9 @@ export function mountSolitaire(root) {
   function fullScreen(on) {
     root.classList.toggle('is-full', on);
     document.documentElement.classList.toggle('no-scroll', on);
-    root.querySelector('[data-act="full"]').textContent = on ? 'Exit full screen' : 'Full screen';
+    const button = root.querySelector('[data-act="full"]');
+    button.title = on ? 'Exit full screen' : 'Full screen';
+    button.querySelector('.full-label').textContent = button.title;
     if (on && root.requestFullscreen) root.requestFullscreen().catch(() => {});
     if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     requestAnimationFrame(() => render({ instant: true }));
