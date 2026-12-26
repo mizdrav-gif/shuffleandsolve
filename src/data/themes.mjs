@@ -24,7 +24,7 @@ export const THEMES = [
   {
     slug: 'large-print-word-search', name: 'Large Print Word Search', short: 'Large print', group: 'audience',
     size: 13, level: 'medium', count: 16, large: true,
-    description: 'Free large print word search puzzles, printable as PDF with answers. Big bold letters that are easy on the eyes.',
+    description: 'Free large print word search puzzles with big bold letters that are easy on the eyes. Print a PDF with answers or play on screen.',
     intro: 'Big, bold letters on a smaller grid, so every square is easy to see.',
     about: 'Each printed puzzle fills a full page with a 13 by 13 grid, using the Atkinson Hyperlegible typeface that was designed for readers with low vision. There are 16 familiar words and no backwards spelling, which keeps the puzzle relaxing rather than straining.',
     words: list('garden, coffee, sunshine, family, porch, blanket, kitchen, roses, picnic, library, bakery, breeze, teapot, quilt, market, candle, lantern, meadow, orchard, honey, biscuit, cardinal, pantry, pillow, sweater, slippers, radio, letter, supper, morning'),
@@ -40,7 +40,7 @@ export const THEMES = [
   {
     slug: 'word-search-for-kids', name: 'Word Search for Kids', short: 'For kids', group: 'audience',
     size: 12, level: 'easy', count: 12, kids: true,
-    description: 'Free printable word search for kids with answers. Fun words like dinosaur, rocket and cupcake, reading across and down.',
+    description: 'Free printable word search for kids with answers. Fun words like dinosaur, rocket and cupcake, reading only across and down.',
     intro: 'Friendly words on a 12 by 12 grid. Words read only across or down.',
     about: 'Good for rainy afternoons, car rides and early finishers in class. Kids can play on the screen by dragging over a word, or you can print the page with its answer key. Every puzzle picks 12 words, so siblings can each get their own version.',
     words: list('puppy, kitten, balloon, rainbow, rocket, robot, castle, pirate, dragon, unicorn, cookie, ice cream, playground, scooter, bubbles, crayon, sandbox, picnic, treehouse, monkey, giraffe, penguin, dolphin, butterfly, cupcake, pizza, soccer, swing, dinosaur, yo yo'),
@@ -49,7 +49,7 @@ export const THEMES = [
   {
     slug: 'word-search-kindergarten', name: 'Word Search for Kindergarten', short: 'Kindergarten', group: 'grade',
     size: 8, level: 'easy', count: 6, kids: true, large: true,
-    description: 'Free kindergarten word search printables with simple three-letter words and big letters. Play online or print as PDF.',
+    description: 'Free kindergarten word search printables with simple three-letter words and big letters. Play online or print a PDF with answers.',
     intro: 'Six short words in a small grid with very large letters.',
     about: 'Kindergartners are still learning that letters make words, so these puzzles keep it to short, familiar three-letter words that read left to right or top to bottom. Try saying each word aloud together and sounding out the first letter before hunting for it.',
     words: list('cat, dog, sun, hat, bus, pig, cow, bee, fox, egg, cup, bed, pen, box, ant, owl, bat, jam, mom, dad, hen, map, net, web'),
@@ -57,7 +57,7 @@ export const THEMES = [
   {
     slug: 'word-search-1st-grade', name: 'Word Search for 1st Grade', short: '1st grade', group: 'grade',
     size: 9, level: 'easy', count: 8, kids: true, large: true,
-    description: 'Free 1st grade word search with simple four-letter words and answer keys. Printable PDF or play online.',
+    description: 'Free 1st grade word search with simple four-letter words and answer keys. Practice for early readers, as a printable PDF or online.',
     intro: 'Eight four-letter words, a good step up from kindergarten.',
     about: 'First graders meet longer words with blends and silent letters. This list uses common four-letter nouns and verbs they are likely to read in early books. It works well as a morning warm-up or as practice after spelling.',
     words: list('book, tree, fish, bird, frog, milk, ball, rain, moon, star, cake, duck, ship, kite, bike, nest, leaf, snow, farm, bear, jump, play, sand, drum'),
@@ -65,7 +65,7 @@ export const THEMES = [
   {
     slug: 'word-search-2nd-grade', name: 'Word Search for 2nd Grade', short: '2nd grade', group: 'grade',
     size: 11, level: 'easy', count: 10, kids: true, large: true,
-    description: 'Free 2nd grade word search printables with answers. Ten grade-level words per puzzle, play online or download PDF.',
+    description: 'Free 2nd grade word search printables with answers. Ten everyday words per puzzle, such as pencil and rabbit. Play online or print.',
     intro: 'Ten words from everyday second grade reading, such as pencil, rabbit and school.',
     about: 'Words like pencil, rabbit and garden give second graders practice with double consonants and two-syllable words. After finding them all, ask students to pick three and use each in a sentence.',
     words: list('apple, house, school, friend, water, planet, rabbit, flower, pencil, animal, garden, summer, winter, puppy, tiger, cloud, river, train, bread, smile, button, monkey, window, basket'),
@@ -73,7 +73,7 @@ export const THEMES = [
   {
     slug: 'word-search-3rd-grade', name: 'Word Search for 3rd Grade', short: '3rd grade', group: 'grade',
     size: 13, level: 'medium', count: 12, kids: true,
-    description: 'Free 3rd grade word search with vocabulary from science, math and social studies. Printable PDF with answer key.',
+    description: 'Free 3rd grade word search with vocabulary from science, math and social studies. Printable PDF with answer key, or play online.',
     intro: 'Vocabulary from science, math and social studies, now with diagonals.',
     about: 'Third grade brings subject words such as habitat, fraction and continent. These puzzles add diagonal directions for a little more challenge. Teachers can use the list as a review before a unit quiz.',
     words: list('community, habitat, fraction, multiply, divide, planet, weather, season, sentence, paragraph, volcano, continent, ocean, insect, mammal, reptile, library, history, science, adjective, neighbor, measure, energy, fossil'),
@@ -82,7 +82,7 @@ export const THEMES = [
   {
     slug: 'new-year-word-search', name: 'New Year Word Search', short: 'New Year', group: 'holiday', month: 1,
     size: 15, level: 'medium', count: 20,
-    description: 'Free New Year word search puzzles to print or play online: confetti, countdown, resolutions and more, with answer keys.',
+    description: 'Free New Year word search puzzles to print or play online: confetti, countdown, resolution and more party words, with answer keys.',
     intro: 'Countdown words for New Year’s Eve parties and the first week of January.',
     about: 'Hand out printed sheets while everyone waits for midnight, or use one as an easy icebreaker on the first day back at work or school. The words cover the party, the clock and the fresh start that comes with a new calendar.',
     words: list('fireworks, confetti, countdown, midnight, resolution, celebrate, ball drop, champagne, toast, party, noisemaker, calendar, january, auld lang syne, fresh start, goals, balloons, streamers, dancing, sparkle, clock, cheers, memories, hope, times square, gathering, music, december, wishes, fizz'),
@@ -90,7 +90,7 @@ export const THEMES = [
   {
     slug: 'valentines-word-search', name: "Valentine's Day Word Search", short: "Valentine's", group: 'holiday', month: 2,
     size: 14, level: 'medium', count: 18,
-    description: "Free Valentine's Day word search, printable or online, with answers. Hearts, cupid, chocolates and more.",
+    description: "Free Valentine's Day word search, printable or online, with answers: hearts, cupid, chocolates, roses and more words for February 14.",
     intro: 'Sweet words for February: cupid, bouquets and boxes of chocolates.',
     about: 'A simple activity for classroom parties, senior centers or a card tucked into a lunch box. Print one for each guest, since every new puzzle shuffles both the words and their places.',
     words: list('valentine, cupid, arrow, hearts, roses, chocolates, cards, february, romance, kisses, hugs, friendship, adore, affection, candy, darling, dinner, flowers, bouquet, lovebirds, poem, ribbon, lace, pink, secret, admirer, serenade, crush, devotion, teddy bear'),
@@ -98,7 +98,7 @@ export const THEMES = [
   {
     slug: 'st-patricks-word-search', name: "St. Patrick's Day Word Search", short: "St. Patrick's", group: 'holiday', month: 3,
     size: 14, level: 'medium', count: 18,
-    description: "Free St. Patrick's Day word search to print or play: shamrocks, leprechauns, rainbows and Irish words, with answers.",
+    description: "Free St. Patrick's Day word search to print or play: shamrock, leprechaun, rainbow and other Irish words, with answer keys included.",
     intro: 'Shamrocks, fiddles and pots of gold for March 17.',
     about: 'Mix Irish culture with holiday fun. Words include Dublin, limerick and soda bread alongside leprechauns and rainbows. Print a few extra copies for a party table.',
     words: list('shamrock, leprechaun, rainbow, pot of gold, clover, emerald, ireland, lucky, green, parade, celtic, dublin, blarney, harp, jig, fiddle, coins, march, saint patrick, cabbage, corned beef, soda bread, bagpipe, limerick, charm, treasure, irish, feast, mischief, folklore'),
@@ -106,7 +106,7 @@ export const THEMES = [
   {
     slug: 'easter-word-search', name: 'Easter Word Search', short: 'Easter', group: 'holiday', month: 4,
     size: 14, level: 'medium', count: 18,
-    description: 'Free printable Easter word search with answer keys for kids and adults: bunny, eggs, baskets and spring words.',
+    description: 'Free printable Easter word search with answer keys for kids and adults: bunny, eggs, basket, daffodil and more spring words.',
     intro: 'Eggs, baskets and spring flowers for Easter morning.',
     about: 'Slip a puzzle into an Easter basket or use it to keep kids busy while the eggs are hidden. The list includes family traditions and springtime words, with diagonal placement for a bit of challenge.',
     words: list('bunny, eggs, basket, chocolate, jelly beans, hunt, spring, lilies, chicks, bonnet, carrot, pastel, sunday, parade, tulips, daffodil, lamb, dye, hopping, candy, church, renewal, brunch, ham, flowers, nest, decorate, grass, joy, family'),
@@ -114,7 +114,7 @@ export const THEMES = [
   {
     slug: 'mothers-day-word-search', name: "Mother's Day Word Search", short: "Mother's Day", group: 'holiday', month: 5,
     size: 14, level: 'medium', count: 18,
-    description: "Free Mother's Day word search to print for mom or grandma, with answers. Play online or download the PDF.",
+    description: "Free Mother's Day word search to print for mom or grandma, with answers: flowers, hugs, carnations, brunch and kind words.",
     intro: 'Kind words for moms and grandmas on the second Sunday of May.',
     about: 'Print it with a note on the back, or solve it together over brunch. The words are about what mothers give and the small treats that say thank you.',
     words: list('mother, mom, flowers, breakfast, cards, love, hugs, carnations, family, children, grandma, kindness, patience, garden, brunch, presents, jewelry, caring, thankful, gentle, stories, recipes, kitchen, comfort, smiles, cherish, nurture, memories, bouquet, may'),
@@ -122,7 +122,7 @@ export const THEMES = [
   {
     slug: 'memorial-day-word-search', name: 'Memorial Day Word Search', short: 'Memorial Day', group: 'holiday', month: 5,
     size: 15, level: 'medium', count: 18,
-    description: 'Free Memorial Day word search with respectful words of remembrance. Print as PDF or play online, answers included.',
+    description: 'Free Memorial Day word search with respectful words of remembrance, such as honor, tribute and poppy. Print a PDF or play online.',
     intro: 'Words of remembrance for the last Monday in May.',
     about: 'Memorial Day honors those who died while serving in the U.S. military. This puzzle can open a classroom or community conversation about remembrance, with words such as tribute, taps and Arlington.',
     words: list('memorial, remember, honor, service, heroes, sacrifice, flag, parade, cemetery, wreath, poppy, freedom, courage, arlington, soldiers, sailors, airmen, marines, tribute, salute, bugle, taps, nation, may, gratitude, bravery, devotion, fallen, patriotic, silence'),
@@ -130,7 +130,7 @@ export const THEMES = [
   {
     slug: 'fathers-day-word-search', name: "Father's Day Word Search", short: "Father's Day", group: 'holiday', month: 6,
     size: 14, level: 'medium', count: 18,
-    description: "Free Father's Day word search to print for dad or grandpa: grills, fishing, toolboxes and more, with answers.",
+    description: "Free Father's Day word search to print for dad or grandpa: barbecue, fishing, toolbox, golf and more, with answers. Play online too.",
     intro: 'Grills, toolboxes and terrible jokes: a puzzle for dad.',
     about: 'A fun addition to a Father’s Day card or the barbecue table in June. Words cover dad’s favorite pastimes and the things that make a good father.',
     words: list('father, dad, grandpa, barbecue, necktie, fishing, toolbox, golf, baseball, hero, strong, advice, jokes, cards, breakfast, workshop, hammer, lawn mower, camping, hugs, family, provider, mentor, coach, wrench, slippers, recliner, june, proud, stories'),
@@ -138,7 +138,7 @@ export const THEMES = [
   {
     slug: '4th-of-july-word-search', name: '4th of July Word Search', short: '4th of July', group: 'holiday', month: 7,
     size: 15, level: 'medium', count: 20,
-    description: 'Free 4th of July word search puzzles to print or play: fireworks, flags, parades and barbecue. Answer keys included.',
+    description: 'Free 4th of July word search puzzles to print or play online: fireworks, flags, parades and barbecue words. Answer keys are included.',
     intro: 'Fireworks, parades and backyard cookouts for Independence Day.',
     about: 'Put sheets on picnic tables while the grill heats up. The list mixes American history, such as declaration and colonies, with summer celebration words, so both kids and adults find something to enjoy.',
     words: list('fireworks, sparkler, parade, flag, freedom, liberty, independence, stars, stripes, barbecue, picnic, hot dogs, watermelon, america, eagle, july, anthem, declaration, colonies, patriot, red white and blue, summer, lemonade, banner, apple pie, holiday, united, fourth, celebrate, cookout'),
@@ -146,7 +146,7 @@ export const THEMES = [
   {
     slug: 'back-to-school-word-search', name: 'Back to School Word Search', short: 'Back to school', group: 'holiday', month: 8,
     size: 13, level: 'medium', count: 16, kids: true,
-    description: 'Free back to school word search printables for the first week of class, with answer keys. Play online or download PDF.',
+    description: 'Free back to school word search printables for the first week of class: backpack, pencil, teacher and more, with answer keys.',
     intro: 'Backpacks, pencils and the school bus for the first week of class.',
     about: 'A calm first-day activity while students settle in. The words name things they will use and places they will go, which helps newcomers learn the vocabulary of the classroom.',
     words: list('backpack, pencil, notebook, eraser, teacher, classroom, lunchbox, crayons, school bus, library, homework, recess, friends, glue, scissors, folder, ruler, markers, desk, locker, principal, reading, math, science, binder, globe, bell, september, learning, chalk'),
@@ -154,7 +154,7 @@ export const THEMES = [
   {
     slug: 'halloween-word-search', name: 'Halloween Word Search', short: 'Halloween', group: 'holiday', month: 10,
     size: 15, level: 'medium', count: 20,
-    description: 'Free Halloween word search, printable PDF or online, with answers. Pumpkins, ghosts, witches and spooky words.',
+    description: 'Free Halloween word search, printable PDF or online, with answers: pumpkins, ghosts, witches, skeletons and other spooky words.',
     intro: 'Pumpkins, cauldrons and creaky doors for spooky season.',
     about: 'Great for October parties and as a quiet break after trick-or-treating. The words stay more silly than scary, so it suits classrooms. Switch the level to hard if older players want backwards words.',
     words: list('pumpkin, ghost, witch, broomstick, costume, candy, skeleton, vampire, zombie, mummy, spider, cobweb, cauldron, potion, haunted, jack o lantern, trick, treat, monster, owl, black cat, goblin, moonlight, scarecrow, werewolf, creepy, spooky, mask, bat, fright'),
@@ -162,7 +162,7 @@ export const THEMES = [
   {
     slug: 'thanksgiving-word-search', name: 'Thanksgiving Word Search', short: 'Thanksgiving', group: 'holiday', month: 11,
     size: 15, level: 'medium', count: 20,
-    description: 'Free Thanksgiving word search to print for the table, with answer keys: turkey, stuffing, gratitude and harvest words.',
+    description: 'Free Thanksgiving word search to print for the table, with answer keys: turkey, stuffing, cranberry, gratitude and other harvest words.',
     intro: 'Turkey, pie and plenty of gratitude for the holiday table.',
     about: 'Keep little hands and hungry guests busy while dinner finishes. The words cover the feast, the parade, the football game and the harvest, so there is something for every age.',
     words: list('turkey, stuffing, cranberry, pumpkin pie, gravy, harvest, pilgrim, mayflower, feast, family, gratitude, cornucopia, mashed potatoes, yams, drumstick, wishbone, parade, football, leaves, thankful, plymouth, november, blessings, casserole, squash, acorn, apple cider, gobble, table, rolls'),
@@ -170,7 +170,7 @@ export const THEMES = [
   {
     slug: 'hanukkah-word-search', name: 'Hanukkah Word Search', short: 'Hanukkah', group: 'holiday', month: 12,
     size: 14, level: 'medium', count: 18,
-    description: 'Free Hanukkah word search to print or play online: menorah, dreidel, latkes and more, with answer keys.',
+    description: 'Free Hanukkah word search to print or play online: menorah, dreidel, latkes, gelt and other words of the holiday, with answer keys.',
     intro: 'Menorah, dreidels and latkes for the eight nights of Hanukkah.',
     about: 'Use it at a family gathering or a Hebrew school class. The words follow the story of the Maccabees and the traditions that mark the Festival of Lights.',
     words: list('menorah, dreidel, latkes, gelt, candles, shamash, eight, nights, festival, lights, maccabees, temple, miracle, oil, sufganiyot, applesauce, sour cream, blessings, family, kislev, judah, jerusalem, dedication, songs, presents, gimel, spin, tradition, flame, joy'),
@@ -187,7 +187,7 @@ export const THEMES = [
   {
     slug: 'winter-word-search', name: 'Winter Word Search', short: 'Winter', group: 'season', month: 1,
     size: 14, level: 'medium', count: 18,
-    description: 'Free winter word search, printable PDF or online, with answers: snowmen, mittens, sleds and cocoa.',
+    description: 'Free winter word search, printable PDF or online, with answers: snowmen, mittens, sleds, cocoa and other words for cold days.',
     intro: 'Mittens, sleds and hot cocoa for snow days.',
     about: 'Perfect for a day when school is closed or the roads are icy. The words run from the weather to winter sports and animals that sleep through the cold.',
     words: list('snowman, snowflake, icicle, mittens, scarf, sled, skating, skiing, fireplace, cocoa, blizzard, frost, igloo, penguin, boots, parka, january, february, december, hibernate, flurries, shovel, evergreen, chilly, blanket, soup, snowball, polar bear, earmuffs, glacier'),
@@ -195,7 +195,7 @@ export const THEMES = [
   {
     slug: 'spring-word-search', name: 'Spring Word Search', short: 'Spring', group: 'season', month: 4,
     size: 14, level: 'medium', count: 18,
-    description: 'Free spring word search printables with answers: blossoms, rain showers, gardens and baby animals.',
+    description: 'Free spring word search printables with answers: blossoms, tulips, rain showers, gardens, butterflies and ducklings. Print or play online.',
     intro: 'Blossoms, puddles and new garden sprouts.',
     about: 'A fresh puzzle for March through May. Pair it with a walk outside and see how many of the words you can spot in real life.',
     words: list('blossom, tulips, daffodils, rainbow, umbrella, showers, garden, seeds, sprout, butterfly, robin, nest, bloom, april, march, may, picnic, kite, buds, grass, planting, sunshine, bees, lamb, ducklings, puddles, cherry, breeze, meadow, thaw'),
@@ -203,7 +203,7 @@ export const THEMES = [
   {
     slug: 'summer-word-search', name: 'Summer Word Search', short: 'Summer', group: 'season', month: 7,
     size: 14, level: 'medium', count: 18,
-    description: 'Free summer word search puzzles to print or play: beach, sandcastles, watermelon and vacations, with answers.',
+    description: 'Free summer word search puzzles to print or play online: beach, sandcastle, watermelon, snorkel and vacation words, with answers.',
     intro: 'Beach days, sandcastles and long evenings with fireflies.',
     about: 'Pack a few printed sheets for the car or the cabin. The words are all about vacations, the water and food that tastes best outdoors.',
     words: list('beach, sunshine, swimming, vacation, ice cream, ice pop, lemonade, sandcastle, surfboard, sunscreen, camping, barbecue, firefly, watermelon, sandals, pool, hammock, july, august, sunglasses, seashell, boat, fishing, garden, flip flops, sprinkler, picnic, road trip, heat, snorkel'),
@@ -211,7 +211,7 @@ export const THEMES = [
   {
     slug: 'fall-word-search', name: 'Fall Word Search', short: 'Fall', group: 'season', month: 10,
     size: 14, level: 'medium', count: 18,
-    description: 'Free fall word search printable with answer key: autumn leaves, apple cider, hayrides and harvest words.',
+    description: 'Free fall word search printable with answer key: autumn leaves, apples, cider, hayrides, corn mazes and other harvest words.',
     intro: 'Crunchy leaves, apple orchards and hayrides.',
     about: 'An autumn puzzle for September through November, with words from the orchard, the pumpkin patch and the football field.',
     words: list('autumn, leaves, pumpkin, acorn, harvest, apple, cider, scarecrow, hayride, sweater, bonfire, chilly, maple, orchard, corn maze, squirrel, october, november, september, gourd, cinnamon, football, rake, crunchy, chestnut, foliage, pie, thankful, owl, blanket'),
@@ -220,7 +220,7 @@ export const THEMES = [
   {
     slug: 'bible-word-search', name: 'Bible Word Search', short: 'Bible', group: 'topic',
     size: 15, level: 'medium', count: 20,
-    description: 'Free Bible word search puzzles with answers: people, places and books from the Old and New Testaments. Print or play.',
+    description: 'Free Bible word search puzzles with answers: people, places and books from the Old and New Testaments. Print a PDF or play online.',
     intro: 'People, places and books from both Testaments.',
     about: 'Useful for Sunday school, youth group or a quiet devotional moment. The words include patriarchs, prophets and disciples, along with places like Bethlehem and Nazareth. Each new puzzle picks a different set of names.',
     words: list('moses, noah, abraham, david, goliath, esther, ruth, solomon, jonah, daniel, joseph, sarah, psalms, proverbs, genesis, exodus, matthew, isaiah, luke, john, paul, peter, mary, bethlehem, nazareth, jerusalem, faith, grace, prayer, ark, eden, manna, shepherd, disciple, parable, miracle'),
@@ -228,7 +228,7 @@ export const THEMES = [
   {
     slug: 'animal-word-search', name: 'Animal Word Search', short: 'Animals', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free animal word search to print or play online, with answers: elephants, otters, cheetahs and more.',
+    description: 'Free animal word search to print or play online, with answers: elephants, koalas, otters, cheetahs, hedgehogs and other favorites.',
     intro: 'From hedgehogs to humpbacks: animals big and small.',
     about: 'Young zookeepers can learn how to spell their favorite creatures. After solving, sort the animals into ones that live on land and ones that live in water.',
     words: list('elephant, giraffe, zebra, lion, tiger, monkey, kangaroo, koala, panda, rabbit, squirrel, beaver, otter, hedgehog, dolphin, whale, turtle, gorilla, cheetah, leopard, raccoon, skunk, moose, bison, coyote, alligator, porcupine, badger, camel, horse'),
@@ -236,7 +236,7 @@ export const THEMES = [
   {
     slug: 'sports-word-search', name: 'Sports Word Search', short: 'Sports', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free sports word search puzzles, printable with answers: basketball, gymnastics, lacrosse and many more.',
+    description: 'Free sports word search puzzles with answers: basketball, gymnastics, lacrosse, archery and many more. Print a PDF or play online.',
     intro: 'Thirty sports, from archery to wrestling.',
     about: 'A puzzle for gym class, field day or a rainy practice. The list reaches beyond the big leagues to fencing, curling and badminton.',
     words: list('basketball, tennis, soccer, hockey, golf, swimming, volleyball, rugby, cricket, boxing, cycling, rowing, surfing, archery, fencing, gymnastics, wrestling, bowling, badminton, lacrosse, softball, skiing, skating, karate, diving, running, sailing, curling, track, polo'),
@@ -244,7 +244,7 @@ export const THEMES = [
   {
     slug: 'baseball-word-search', name: 'Baseball Word Search', short: 'Baseball', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free baseball word search to print or play: pitcher, shortstop, grand slam and more, with answer keys.',
+    description: 'Free baseball word search to print or play online: pitcher, shortstop, bullpen, grand slam and more ballpark words, with answer keys.',
     intro: 'Dugouts, curveballs and grand slams.',
     about: 'For Little League snack breaks, long innings and fans waiting for Opening Day. Words cover positions, pitches and scoring.',
     words: list('pitcher, catcher, batter, inning, home run, strike, dugout, mitt, glove, diamond, bases, shortstop, outfield, infield, bullpen, fastball, curveball, slider, bunt, steal, umpire, walk, double, triple, single, grand slam, mound, plate, foul, lineup'),
@@ -252,7 +252,7 @@ export const THEMES = [
   {
     slug: 'football-word-search', name: 'Football Word Search', short: 'Football', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free football word search printable with answers: quarterback, touchdown, field goal and more American football words.',
+    description: 'Free football word search printable with answers: quarterback, touchdown, field goal, huddle and more American football words.',
     intro: 'Touchdowns, huddles and field goals.',
     about: 'Set these out at a game-day party before kickoff. The words are all American football: positions, plays and penalties.',
     words: list('quarterback, touchdown, field goal, kickoff, punt, tackle, fumble, huddle, helmet, end zone, linebacker, receiver, defense, offense, penalty, referee, snap, blitz, sack, playoff, yard line, goalpost, coach, stadium, pass, rush, safety, center, guard, downs'),
@@ -260,7 +260,7 @@ export const THEMES = [
   {
     slug: 'food-word-search', name: 'Food Word Search', short: 'Food', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free food word search to print or play online, with answers: pizza, pancakes, avocado and more tasty words.',
+    description: 'Free food word search to print or play online, with answers: pizza, pancakes, avocado, sushi, bagels and more tasty words.',
     intro: 'A full menu of words, from breakfast to dessert.',
     about: 'Good for a lunchroom, a cooking club or a waiting room in a restaurant. Try listing which words are fruits or vegetables when you finish.',
     words: list('pizza, pasta, burrito, sandwich, pancake, waffle, salad, soup, omelet, sushi, taco, burger, noodles, rice, bread, cheese, yogurt, cereal, muffin, bagel, pretzel, avocado, broccoli, spinach, carrot, banana, orange, strawberry, blueberry, chocolate'),
@@ -268,7 +268,7 @@ export const THEMES = [
   {
     slug: 'ocean-word-search', name: 'Ocean Word Search', short: 'Ocean', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free ocean word search printables with answers: dolphins, coral reefs, seahorses and submarines.',
+    description: 'Free ocean word search printables with answers: dolphins, coral reefs, seahorses, submarines and more. Print a PDF or play online.',
     intro: 'Coral reefs, tide pools and deep-sea creatures.',
     about: 'Dive into sea life with animals and things you find at the shore. It suits a unit on marine life or a trip to the aquarium.',
     words: list('dolphin, whale, shark, octopus, jellyfish, starfish, seahorse, coral, reef, wave, tide, seaweed, lobster, crab, shrimp, clam, oyster, squid, stingray, eel, turtle, seal, walrus, anchor, submarine, lighthouse, island, pearl, sailboat, current'),
@@ -276,7 +276,7 @@ export const THEMES = [
   {
     slug: 'space-word-search', name: 'Space Word Search', short: 'Space', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free space word search to print or play: planets, astronauts, galaxies and rockets, with answer keys.',
+    description: 'Free space word search to print or play online: planets, astronauts, galaxies, rockets and black holes, with answer keys.',
     intro: 'Planets, comets and astronauts: blast off.',
     about: 'The word list covers all eight planets, along with things scientists study through telescopes. A nice follow-up to a planetarium visit.',
     words: list('planet, rocket, astronaut, galaxy, comet, meteor, asteroid, nebula, orbit, satellite, telescope, mercury, venus, earth, mars, jupiter, saturn, uranus, neptune, moon, supernova, gravity, launch, spacesuit, cosmos, eclipse, black hole, lunar, solar, star'),
@@ -284,7 +284,7 @@ export const THEMES = [
   {
     slug: 'dinosaur-word-search', name: 'Dinosaur Word Search', short: 'Dinosaurs', group: 'topic',
     size: 15, level: 'medium', count: 16, kids: true,
-    description: 'Free dinosaur word search for kids with answers: T. rex, triceratops, stegosaurus, fossils and more.',
+    description: 'Free dinosaur word search for kids with answers: T. rex, triceratops, stegosaurus, fossils and more. Print a PDF or play online.',
     intro: 'Triceratops, stegosaurus and fossils for young paleontologists.',
     about: 'Dinosaur names are long and fun to say, which makes them great spelling practice. A bonus fact: pterodactyls were flying reptiles, not dinosaurs, so you will not find them on this list.',
     words: list('t rex, triceratops, stegosaurus, velociraptor, brachiosaurus, ankylosaurus, iguanodon, diplodocus, allosaurus, spinosaurus, fossil, egg, bones, claws, teeth, jurassic, cretaceous, triassic, extinct, volcano, footprint, herbivore, carnivore, tail, horns, plates, museum, roar'),
@@ -292,7 +292,7 @@ export const THEMES = [
   {
     slug: 'music-word-search', name: 'Music Word Search', short: 'Music', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free music word search to print or play online, with answers: instruments, rhythm, harmony and styles.',
+    description: 'Free music word search to print or play online, with answers: instruments like cello and banjo, plus rhythm, harmony and music styles.',
     intro: 'Instruments, rhythm and the styles you hum along to.',
     about: 'A handy sheet for music class on a quiet day or for band students on the bus. Words cover instruments, music theory and genres.',
     words: list('guitar, piano, violin, drums, trumpet, flute, clarinet, saxophone, cello, harp, banjo, ukulele, trombone, melody, harmony, rhythm, tempo, chord, note, scale, choir, opera, jazz, blues, country, rock, concert, orchestra, singer, ballad'),
@@ -300,7 +300,7 @@ export const THEMES = [
   {
     slug: 'science-word-search', name: 'Science Word Search', short: 'Science', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free science word search printables with answer keys: atoms, cells, gravity, experiments and lab words.',
+    description: 'Free science word search printables with answer keys: atoms, cells, gravity, experiments and lab words for class or home.',
     intro: 'Atoms, cells and experiments from the science lab.',
     about: 'Review key words from biology, chemistry and physics. Students can follow up by defining five of the words in their own words.',
     words: list('atom, molecule, energy, gravity, cell, oxygen, hydrogen, experiment, hypothesis, microscope, biology, chemistry, physics, magnet, electron, proton, neutron, force, motion, planet, fossil, mineral, gene, ecosystem, evaporate, data, beaker, laboratory, theory, matter'),
@@ -308,7 +308,7 @@ export const THEMES = [
   {
     slug: 'us-states-word-search', name: 'US States Word Search', short: 'US states', group: 'topic',
     size: 16, level: 'medium', count: 20,
-    description: 'Free US states word search with all 50 states to choose from. Print with answers or play online.',
+    description: 'Free US states word search drawing 20 states at a time from all 50. Play online or print the PDF with answers, plus a list of capitals.',
     intro: 'Twenty states at a time, drawn from all fifty.',
     about: 'Great for geography class and road trips. Each new puzzle picks 20 states, so a few rounds will cover the whole map. Try naming the capital of every state you find.',
     words: list('alabama, alaska, arizona, arkansas, california, colorado, connecticut, delaware, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, louisiana, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, montana, nebraska, nevada, new hampshire, new jersey, new mexico, new york, north carolina, north dakota, ohio, oklahoma, oregon, pennsylvania, rhode island, south carolina, south dakota, tennessee, texas, utah, vermont, virginia, washington, west virginia, wisconsin, wyoming'),
@@ -316,7 +316,7 @@ export const THEMES = [
   {
     slug: 'bird-word-search', name: 'Bird Word Search', short: 'Birds', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free bird word search to print or play online with answers: cardinals, hummingbirds, herons and puffins.',
+    description: 'Free bird word search to print or play online with answers: cardinals, chickadees, hummingbirds, herons, puffins and more.',
     intro: 'Backyard birds and faraway seabirds.',
     about: 'Birdwatchers can check off the names they know before heading out with binoculars. The list mixes feeder favorites with wading birds and seabirds.',
     words: list('cardinal, bluebird, robin, sparrow, finch, chickadee, blue jay, hummingbird, woodpecker, eagle, hawk, falcon, owl, heron, pelican, flamingo, parrot, puffin, penguin, swan, goose, duck, crane, oriole, warbler, wren, dove, crow, raven, seagull'),
@@ -324,7 +324,7 @@ export const THEMES = [
   {
     slug: 'flower-word-search', name: 'Flower Word Search', short: 'Flowers', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free flower word search printables with answers: roses, peonies, hydrangeas and garden favorites.',
+    description: 'Free flower word search printables with answers: roses, peonies, hydrangeas, zinnias and other garden favorites. Print or play online.',
     intro: 'A bouquet of blooms, from asters to zinnias.',
     about: 'For gardeners and florists, or anyone who likes to name what is growing next door. The words cover spring bulbs, summer annuals and shrubs.',
     words: list('rose, tulip, daisy, lily, orchid, sunflower, daffodil, peony, violet, marigold, petunia, zinnia, lavender, hydrangea, iris, poppy, carnation, dahlia, magnolia, camellia, begonia, geranium, aster, pansy, lilac, jasmine, hibiscus, snapdragon, crocus, buttercup'),
@@ -332,7 +332,7 @@ export const THEMES = [
   {
     slug: 'camping-word-search', name: 'Camping Word Search', short: 'Camping', group: 'topic',
     size: 14, level: 'medium', count: 18,
-    description: 'Free camping word search to print for your next trip: tents, campfires, smores and trails, with answers.',
+    description: "Free camping word search to print for your next trip: tents, campfires, s'mores, canoes and trails, with answers. Play online too.",
     intro: 'Tents, trails and marshmallows around the campfire.',
     about: 'Print a few before you leave and pack them with the pencils. They fill the quiet hour after setting up camp, or a rainy afternoon in the tent.',
     words: list('tent, campfire, sleeping bag, flashlight, lantern, backpack, hiking, trail, marshmallow, smores, compass, canoe, lake, forest, fishing, stars, cooler, map, binoculars, boots, firewood, matches, bug spray, cabin, paddle, kayak, ranger, wildlife, hammock, canteen'),

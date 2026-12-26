@@ -22,7 +22,7 @@ const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 8).toUpperCase();
-const title = (t) => (t.includes(NAME) || t.length + NAME.length + 3 > 62 ? t : `${t} | ${NAME}`);
+const title = (t) => (t.includes(NAME) || t.length + NAME.length + 3 > 60 ? t : `${t} | ${NAME}`);
 const seedOf = (s) => parseInt(hash(s).slice(0, 7), 16);
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -368,7 +368,10 @@ function themeNotes(t) {
 const groupNames = { holiday: 'Holidays', season: 'Seasons', grade: 'By grade', audience: 'For adults, seniors and kids', topic: 'Topics' };
 
 for (const t of THEMES) {
-  const related = [...THEMES.filter((o) => o.group === t.group && o.slug !== t.slug).slice(0, 12)];
+  // Start after this theme and wrap around, so every page in a group gets its share of links.
+  const group = THEMES.filter((o) => o.group === t.group);
+  const at = group.indexOf(t);
+  const related = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 12);
   for (const slug of ['large-print-word-search', 'word-search-for-adults', 'word-search-for-kids', 'new-year-word-search', 'winter-word-search']) {
     if (slug !== t.slug && !related.some((o) => o.slug === slug)) related.push(themeBySlug[slug]);
   }
@@ -616,7 +619,7 @@ ${heroArt()}</div></section>
 <h2>Word search</h2>
 <p>Play on screen or print with an answer key. <a href="/word-search/">Play a word search now</a> or <a href="/word-search-maker/">make your own</a>.</p>
 <ul class="previews">${['large-print-word-search', 'word-search-for-seniors', 'word-search-for-adults', 'word-search-for-kids'].map((s) => `<li><a href="/${s}/"><img src="/img/thumb/${s}.webp" width="170" height="220" loading="lazy" decoding="async" alt="${esc(themeBySlug[s].name)}, printable page"><span>${esc(themeBySlug[s].short)}</span></a></li>`).join('')}</ul>
-${chips(popular.map((s) => themeBySlug[s]))}
+${chips(popular.filter((s) => !['large-print-word-search', 'word-search-for-seniors', 'word-search-for-adults', 'word-search-for-kids'].includes(s)).map((s) => themeBySlug[s]))}
 <p><a href="/printable-word-search/">See all ${THEMES.length} printable word searches</a></p>
 </div></div>
 <div class="wrap">
@@ -628,7 +631,8 @@ ${chips(popular.map((s) => themeBySlug[s]))}
 <li><span class="what"><a href="/printable-sudoku/">Printable sudoku</a><span>One to six per page, with answers.</span></span><a class="btn" href="/printable-sudoku/">Print</a></li>
 <li><span class="what"><a href="/printable-sudoku-for-kids/">Sudoku for kids</a><span>4 by 4 and 6 by 6 grids.</span></span><a class="btn" href="/printable-sudoku-for-kids/">Print</a></li>
 </ul>
-<div class="prose"><h2>Easy on the eyes</h2><p>Cards and letters are set in Atkinson Hyperlegible, a typeface created to help readers with low vision. Games remember where you left off on your own device, and every puzzle can be printed.</p></div>
+<div class="prose"><h2>Easy on the eyes</h2><p>Cards and letters are set in Atkinson Hyperlegible, a typeface created to help readers with low vision. Games remember where you left off on your own device, and every puzzle can be printed.</p>
+<h2>For the kitchen table and the classroom</h2><p>Teachers, librarians and activity coordinators can print as many copies as they need: <a href="/word-search-for-seniors/">large-letter word searches for seniors</a>, <a href="/word-search-kindergarten/">simple ones for kindergarten</a>, <a href="/printable-sudoku/">sudoku with answer keys</a> and <a href="/printable-sudoku-for-kids/">small grids for children</a>. For your own list of words, try the <a href="/word-search-maker/">word search maker</a>. Card players can start with <a href="/klondike/">classic Klondike</a> or plan ahead with <a href="/freecell/">FreeCell</a>.</p></div>
 </div>
 ${script}`,
   });

@@ -49,7 +49,7 @@ export const WORDSEARCH_HUB = {
 
 export const MAKER = {
   title: 'Word Search Maker: Free Printable Generator',
-  description: 'Make your own word search from any list of words. Free generator with answer key, ready to print. Nothing is uploaded.',
+  description: 'Make your own word search from any list of words. Free generator with an answer key, ready to print or save as PDF. Nothing is uploaded.',
   h1: 'Word Search Maker',
   intro: 'Type your words, press Make puzzle, then play it or print it with an answer key.',
   how: [
@@ -89,7 +89,7 @@ export const SUDOKU = {
   sudoku: {
     slug: 'sudoku', level: 'easy',
     title: 'Sudoku Online: Free Puzzles to Play',
-    description: 'Play free sudoku online from easy to expert, with notes, hints and mistake checking. Print any puzzle. No sign-up.',
+    description: 'Play free sudoku online from easy to expert, with notes, hints and mistake checking. Print any puzzle or download PDFs. No sign-up.',
     h1: 'Sudoku Online',
     intro: 'Fill the grid so that every row, column and 3 by 3 box holds the digits 1 to 9 once each.',
     sections: [
@@ -118,7 +118,7 @@ export const SUDOKU = {
   easy: {
     slug: 'easy-sudoku', level: 'easy',
     title: 'Easy Sudoku: Play Online Free or Print',
-    description: 'Easy sudoku puzzles to play online or print as PDF with answers. Plenty of starting numbers, great for beginners.',
+    description: 'Easy sudoku puzzles to play online or print as PDF with answers. Plenty of starting numbers and a worked example for beginners.',
     h1: 'Easy Sudoku',
     intro: 'About forty starting numbers, solvable by simple scanning. A good place to learn.',
     sections: [
@@ -184,7 +184,7 @@ export const PRINTABLE_SUDOKU = {
 
 export const KIDS_SUDOKU = {
   title: 'Printable Sudoku for Kids: 4x4 and 6x6',
-  description: 'Free printable sudoku for kids in 4x4 and 6x6 sizes with answers. Easy first puzzles to print or play online.',
+  description: 'Free printable sudoku for kids in 4x4 and 6x6 sizes with answers. Easy first puzzles to print or play online, plus tips for parents.',
   h1: 'Sudoku for Kids',
   intro: 'Small grids make sudoku approachable: 4 by 4 for beginners and 6 by 6 when they are ready for more.',
   about: [
@@ -204,7 +204,7 @@ export const KIDS_SUDOKU = {
 
 export const ABOUT = {
   title: 'About Shuffle & Solve',
-  description: 'Shuffle & Solve is a free collection of solitaire, word search and sudoku to play online or print.',
+  description: 'Shuffle & Solve is a free collection of solitaire, word search and sudoku to play online or print. See how the puzzles are made.',
   h1: 'About Shuffle & Solve',
   body: [
     'Shuffle & Solve is a small collection of the games people have played with a deck of cards and a sharp pencil for generations: solitaire, word search and sudoku.',
@@ -224,7 +224,7 @@ export const ABOUT = {
 
 export const PRIVACY = {
   title: 'Privacy Policy | Shuffle & Solve',
-  description: 'What Shuffle & Solve stores and what it does not.',
+  description: 'What Shuffle & Solve stores and what it does not: saved games stay in your browser, no account is needed and there are no analytics cookies.',
   h1: 'Privacy Policy',
   updated: 'December 26, 2026',
   sections: [
